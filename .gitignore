@@ -6,6 +6,8 @@ target/
 .idea/
 *.iml
 *.iws
-.vscode/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
 
 .DS_Store

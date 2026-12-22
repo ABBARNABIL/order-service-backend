@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Order Service: Backend",
+      "request": "launch",
+      "mainClass": "com.contoso.demo.orderservice.OrderServiceApplication",
+      "projectName": "order-service",
+      "cwd": "${workspaceFolder}",
+      "shortenCommandLine": "argfile",
+      "console": "integratedTerminal"
+    }
+  ]
+}
