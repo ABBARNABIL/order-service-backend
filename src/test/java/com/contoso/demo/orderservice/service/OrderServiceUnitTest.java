@@ -3,8 +3,11 @@ package com.contoso.demo.orderservice.service;
 import com.contoso.demo.orderservice.model.Order;
 import com.contoso.demo.orderservice.model.OrderStatus;
 import com.contoso.demo.orderservice.repository.OrderRepository;
+import com.contoso.demo.orderservice.service.OrderService.DeleteResult;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -92,5 +95,33 @@ class OrderServiceUnitTest {
 
         assertFalse(result.isPresent());
         verify(orderRepository, never()).save(any(Order.class));
+    }
+
+    @Test
+    void deleteRemovesPendingOrder() {
+        Order order = new Order("dave", new BigDecimal("15.00"));
+        when(orderRepository.findByIdForUpdate(4L)).thenReturn(Optional.of(order));
+
+        assertEquals(DeleteResult.DELETED, orderService.delete(4L));
+        verify(orderRepository).delete(order);
+    }
+
+    @Test
+    void deleteReturnsNotFoundWhenOrderIsMissing() {
+        when(orderRepository.findByIdForUpdate(99L)).thenReturn(Optional.empty());
+
+        assertEquals(DeleteResult.NOT_FOUND, orderService.delete(99L));
+        verify(orderRepository, never()).delete(any(Order.class));
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = OrderStatus.class, names = "PENDING", mode = EnumSource.Mode.EXCLUDE)
+    void deleteRejectsNonPendingOrder(OrderStatus status) {
+        Order order = new Order("dave", new BigDecimal("15.00"));
+        order.setStatus(status);
+        when(orderRepository.findByIdForUpdate(4L)).thenReturn(Optional.of(order));
+
+        assertEquals(DeleteResult.NOT_PENDING, orderService.delete(4L));
+        verify(orderRepository, never()).delete(any(Order.class));
     }
 }
