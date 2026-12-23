@@ -77,6 +77,7 @@ Base path: `/api/orders`
 | GET    | `/api/orders/customer/{customer}/total`  | Sum of order amounts for a customer      |
 | POST   | `/api/orders`                            | Create a new order                       |
 | PATCH  | `/api/orders/{id}/status?status={value}` | Update an order status                   |
+| DELETE | `/api/orders/{id}`                       | Permanently delete a `PENDING` order (`204`); `404` if absent, or `409` with `{"message":"Only pending orders can be deleted."}` otherwise |
 
 ### Order model
 
