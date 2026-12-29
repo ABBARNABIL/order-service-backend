@@ -8,7 +8,7 @@ The React operations workspace that consumes this API lives in a separate reposi
 
 | Layer      | Technology                                     |
 | ---------- | ---------------------------------------------- |
-| Language   | Java 17                                        |
+| Language   | Java 25                                        |
 | Framework  | Spring Boot 3.5.16 (Web, Data JPA, Validation) |
 | Database   | H2 (in-memory)                                 |
 | Build      | Maven                                          |
@@ -30,7 +30,7 @@ src/test/java/...           # Unit and web tests
 
 ## Prerequisites
 
-- JDK 17+ and Maven 3.6+
+- JDK 25 and Maven 3.6.3+
 
 The included dev container (`.devcontainer/`) provides the required tooling in GitHub Codespaces.
 
