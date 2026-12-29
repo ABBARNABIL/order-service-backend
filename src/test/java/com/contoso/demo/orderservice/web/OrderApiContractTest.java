@@ -87,9 +87,9 @@ class OrderApiContractTest {
     }
 
     @Test
-    void listWithTrailingSlashMatchesTheLegacyRoute() throws Exception {
+    void listWithTrailingSlashReturnsNotFound() throws Exception {
         mockMvc.perform(get("/api/orders/"))
-                .andExpect(status().isOk());
+                .andExpect(status().isNotFound());
     }
 
     @Test

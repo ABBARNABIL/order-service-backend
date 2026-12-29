@@ -9,7 +9,7 @@ The React operations workspace that consumes this API lives in a separate reposi
 | Layer      | Technology                                     |
 | ---------- | ---------------------------------------------- |
 | Language   | Java 17                                        |
-| Framework  | Spring Boot 2.7.18 (Web, Data JPA, Validation) |
+| Framework  | Spring Boot 3.5.16 (Web, Data JPA, Validation) |
 | Database   | H2 (in-memory)                                 |
 | Build      | Maven                                          |
 
